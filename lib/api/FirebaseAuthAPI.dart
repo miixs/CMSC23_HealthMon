@@ -1,3 +1,4 @@
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -39,10 +40,9 @@ class FirebaseAuthAPI {
         password: password,
       );
 
-      // String userId = credential.user!.uid;
-      // setUserId = userId;
       //let's print the object returned by signInWithEmailAndPassword
       //you can use this object to get the user's id, email, etc.\
+      print(credential);
     } on FirebaseAuthException catch (e) {
       //possible to return something more useful
       //than just print an error message to improve UI/UX
