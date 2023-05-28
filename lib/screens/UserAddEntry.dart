@@ -5,7 +5,7 @@ import '../models/Entry.dart';
 import '../providers/EntryListProvider.dart';
 import '../screens/myprofile.dart';
 import 'package:intl/intl.dart';
-import '../providers/UserDetailListProvider.dart';
+import '../providers/AuthProvider.dart';
 
 class UserAddEntry extends StatefulWidget {
   @override
@@ -174,23 +174,24 @@ class _UserAddEntryState extends State<UserAddEntry> {
                 ElevatedButton(
                   onPressed: () {
                     Entry newEntry = new Entry(
-                        fever: fever,
-                        feverish: feverish,
-                        muscle_joint_pain: muscle_joint_pain,
-                        cough: cough,
-                        cold: cold,
-                        sore_throat: sore_throat,
-                        difficulty_breathing: difficulty_breathing,
-                        diarrhea: diarrhea,
-                        loss_taste: loss_taste,
-                        loss_smell: loss_smell,
-                        has_symptoms: has_symptoms,
-                        had_contact: had_contact,
-                        status: status,
-                        user_key: user_key,
-                        edit_request: edit_request,
-                        delete_request: delete_request,
-                        entry_date: entryDate);
+                      fever: fever,
+                      feverish: feverish,
+                      muscle_joint_pain: muscle_joint_pain,
+                      cough: cough,
+                      cold: cold,
+                      sore_throat: sore_throat,
+                      difficulty_breathing: difficulty_breathing,
+                      diarrhea: diarrhea,
+                      loss_taste: loss_taste,
+                      loss_smell: loss_smell,
+                      has_symptoms: has_symptoms,
+                      had_contact: had_contact,
+                      status: status,
+                      user_key: context.read<AuthProvider>().userId,
+                      edit_request: edit_request,
+                      delete_request: delete_request,
+                      entry_date: entryDate,
+                    );
 
                     if (newEntry.fever == true ||
                         newEntry.feverish == true ||
@@ -205,7 +206,6 @@ class _UserAddEntryState extends State<UserAddEntry> {
                       newEntry.has_symptoms = true;
                       newEntry.status = "under_monitoring";
                     }
-
 
                     context.read<EntryListProvider>().addEntryDetail(newEntry);
 
