@@ -1,3 +1,4 @@
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class FirebaseUserDetailAPI {
@@ -5,7 +6,11 @@ class FirebaseUserDetailAPI {
 
   Future<String> addUserDetail(Map<String, dynamic> userDetail) async {
     try {
-      await db.collection("userDetails").add(userDetail);
+      final docRef = await db.collection("userDetails").add(userDetail);
+      await db
+          .collection("userDetails")
+          .doc(docRef.id)
+          .update({'id': docRef.id});
 
       return "Successfully added user detail!";
     } on FirebaseException catch (e) {
@@ -16,6 +21,8 @@ class FirebaseUserDetailAPI {
   Stream<QuerySnapshot> getAllUserDetails() {
     return db.collection("userDetails").snapshots();
   }
+
+  
 
   Future<String> deleteUserDetail(String? id) async {
     try {

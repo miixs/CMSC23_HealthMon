@@ -4,9 +4,6 @@ import '../providers/AuthProvider.dart';
 import '../providers/UserDetailListProvider.dart';
 import '../models/UserDetail.dart';
 import 'package:flutter/services.dart';
-import '../providers/AuthProvider.dart';
-import 'package:provider/provider.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 
 class UserSignupPage extends StatefulWidget {
   const UserSignupPage({super.key});
@@ -15,7 +12,7 @@ class UserSignupPage extends StatefulWidget {
 }
 
 class _UserSignupPageState extends State<UserSignupPage> {
-  String uid = "";
+
   bool hypertension = false;
   bool diabetes = false;
   bool tuberculosis = false;
@@ -68,6 +65,7 @@ class _UserSignupPageState extends State<UserSignupPage> {
       context.read<UserDetailListProvider>().addStudentDetail(userDetail);
     }
 
+
     final email = TextFormField(
       decoration: const InputDecoration(
         // contentPadding: EdgeInsets.all(16),
@@ -112,6 +110,8 @@ class _UserSignupPageState extends State<UserSignupPage> {
         return null;
       }, // adds a validator in the form field
     );
+
+
 
     final fname = TextFormField(
       decoration: const InputDecoration(
@@ -305,6 +305,7 @@ class _UserSignupPageState extends State<UserSignupPage> {
             if (message == 'email-already-in-use') {
               showErrorDialog("Email Already In Use");
             } else if (message == '') {
+
               if (hypertension == true) {
                 preExistingIllnessList.add("Hypertension");
               }
@@ -337,26 +338,6 @@ class _UserSignupPageState extends State<UserSignupPage> {
                 preExistingIllnessList.add("Asthma");
               }
 
-              Stream<User?> userStream = context.watch<AuthProvider>().uStream;
-
-              userStream.listen((User? user) {
-                if (user != null) {
-                  uid = user.uid;
-                  context.read<AuthProvider>().setUid(uid);
-                  print("User ID: $uid");
-                  // Do something with the user ID
-                } else {
-                  // Handle the case when the user is null
-                  print("User is null");
-                }
-              }, onError: (error) {
-                // Handle any errors that occur while listening to the stream
-                print("Error: $error");
-              }, onDone: () {
-                // Stream has completed
-                print("Stream completed");
-              });
-
               UserDetail userDetail = UserDetail(
                   email: emailController.text,
                   firstName: fnameController.text,
@@ -367,8 +348,7 @@ class _UserSignupPageState extends State<UserSignupPage> {
                   studentNo: int.parse(studentNoController.text),
                   preExistingIllness: preExistingIllnessList,
                   status: 'No Health Entry',
-                  userType: 'User',
-                  id: uid);
+                  userType: 'User');
               addStudentDetail(userDetail);
               if (context.mounted) Navigator.pop(context);
             }
