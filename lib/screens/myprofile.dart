@@ -23,7 +23,7 @@ class MyProfile extends StatefulWidget {
 class _MyProfileState extends State<MyProfile> {
   String data = "";
   String accountType = "admin";
-  bool unableToGenerateQRCode = false;
+  bool unableToGenerateQRCode = true;
 
   String uid = "";
 
