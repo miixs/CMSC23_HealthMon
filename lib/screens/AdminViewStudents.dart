@@ -9,7 +9,8 @@ import 'SigninPage.dart';
 import 'UserDetailsPage.dart';
 
 class AdminViewStudents extends StatefulWidget {
-  const AdminViewStudents({super.key});
+  Stream<QuerySnapshot> userDetailStream;
+  AdminViewStudents({super.key, required this.userDetailStream});
 
   @override
   State<AdminViewStudents> createState() => _ViewStudentsState();
@@ -104,31 +105,12 @@ class _ViewStudentsState extends State<AdminViewStudents> {
 
   @override
   Widget build(BuildContext context) {
-    Stream<QuerySnapshot> userDetailStream =
-        context.watch<UserDetailListProvider>().userDetails;
-    Stream<User?> userStream = context.watch<AuthProvider>().uStream;
-
-    return StreamBuilder(
-        stream: userStream,
-        builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return Center(
-              child: Text("Error encountered! ${snapshot.error}"),
-            );
-          } else if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
-          } else if (!snapshot.hasData) {
-            return const SigninPage();
-          }
-          // if user is logged in, display the scaffold containing the streambuilder for the todos
-          return displayScaffold(context, userDetailStream);
-        });
+    Stream<QuerySnapshot> userDetailStream = widget.userDetailStream;
+    return displayScaffold(context, userDetailStream);
   }
 
   Scaffold displayScaffold(
-      BuildContext context, Stream<QuerySnapshot<Object?>> userDetailStream) {
+      BuildContext context, Stream<QuerySnapshot> userDetailStream) {
     return Scaffold(
       drawer: Drawer(
           child: ListView(padding: EdgeInsets.zero, children: [
@@ -136,7 +118,7 @@ class _ViewStudentsState extends State<AdminViewStudents> {
           decoration: BoxDecoration(
             color: Colors.teal.shade50,
           ),
-          child: Text('Sample Drawer Header'),
+          child: Text('Admin Menu'),
         ),
         ListTile(
           title: const Text('View Quarantined Students'),

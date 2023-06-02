@@ -1,5 +1,6 @@
 import 'dart:js';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:health_monitoring_app/screens/EntMonSearchLogs.dart';
 import 'package:health_monitoring_app/screens/UserEditEntry.dart';
@@ -42,7 +43,6 @@ void main() async {
         ChangeNotifierProvider(create: ((context) => AuthProvider())),
         ChangeNotifierProvider(create: ((context) => LogProvider())),
         ChangeNotifierProvider(create: ((context) => RequestProvider()))
-
       ],
       child: MyApp(),
     ),
@@ -54,38 +54,41 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'HealthMon App',
-      initialRoute: '/',
-      theme: ThemeData(
-          useMaterial3: true,
-          textTheme: Theme.of(context).textTheme.apply(
-                bodyColor: Color(0xFF004D40), //<-- SEE HERE
-                displayColor: Color(0xFF004D40),
-              ), //<-- SEE HERE
-          brightness: Brightness.light,
-          colorSchemeSeed: Colors.teal),
-      routes: {
-        '/': (context) => const MyProfile(),
-        '/login': (context) => const SigninPage(),
-        '/user-profile': (context) => const SigninPage(),
-        '/user-details': (context) => const UserDetailsPage(),
-        '/user-add-entry': (context) => UserAddEntry(),
-        '/user-edit-entry': (context) => UserEditEntry(),
-        '/show-qr': (context) => const QrCodePage(),
-        '/scan-qr': (context) => QrScanPage(),
-        //admin console
-        '/view-students': (context) => AdminViewStudents(),
-        '/view-quarantined': (context) => AdminViewQuarantined(),
-        '/view-under-monitoring': (context) => AdminViewUnderMonitoring(),
-        '/view-requests': (context) => ViewRequests(),
-        //entmon console
-        '/search-logs': (context) => const EntMonSearchLogs(),
-        '/view-logs': (context) => const EntMonViewLogs(),
-      },
-      onGenerateRoute: (settings) {
-        
-      }
-      
-    );
+        title: 'HealthMon App',
+        initialRoute: '/',
+        theme: ThemeData(
+            useMaterial3: true,
+            textTheme: Theme.of(context).textTheme.apply(
+                  bodyColor: Color(0xFF004D40), //<-- SEE HERE
+                  displayColor: Color(0xFF004D40),
+                ), //<-- SEE HERE
+            brightness: Brightness.light,
+            colorSchemeSeed: Colors.teal),
+        routes: {
+          '/': (context) => const MyProfile(),
+          '/login': (context) => const SigninPage(),
+          '/user-profile': (context) => const SigninPage(),
+          '/user-details': (context) => const UserDetailsPage(),
+          '/user-add-entry': (context) => UserAddEntry(),
+          '/user-edit-entry': (context) => UserEditEntry(),
+          '/show-qr': (context) => const QrCodePage(),
+          '/scan-qr': (context) => QrScanPage(),
+          //admin console
+
+          '/view-students': (context) {
+            final stream = ModalRoute.of(context)!.settings.arguments
+                as Stream<QuerySnapshot>;
+            return AdminViewStudents(userDetailStream: stream);
+          },
+          // '/view-students': (context) =>
+          //     AdminViewStudents(),
+          '/view-quarantined': (context) => AdminViewQuarantined(),
+          '/view-under-monitoring': (context) => AdminViewUnderMonitoring(),
+          '/view-requests': (context) => ViewRequests(),
+          //entmon console
+          '/search-logs': (context) => const EntMonSearchLogs(),
+          '/view-logs': (context) => const EntMonViewLogs(),
+        },
+        onGenerateRoute: (settings) {});
   }
 }

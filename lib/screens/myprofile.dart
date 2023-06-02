@@ -76,17 +76,16 @@ class _MyProfileState extends State<MyProfile> {
                 onPressed: () =>
                     {Navigator.pushNamed(context, '/user-edit-entry')},
                 child: Text("Edit Entry")),
-            ElevatedButton(onPressed: () {
+            ElevatedButton(
+                onPressed: () {
+                  // Request newReq = new Request(
+                  //         id: "", type: 'delete', date: curDate);
+                  //         //WE STILL NEED TO GET THE ID OF THe ENTRY
 
-              Request newReq = new Request(
-                      id: "", type: 'delete', date: curDate);
-                      //WE STILL NEED TO GET THE ID OF THe ENTRY
-
-                  context.read<RequestProvider>().addRequest(newReq);
+                  //     context.read<RequestProvider>().addRequest(newReq);
                   Navigator.of(context).pop();
-              
-              
-            }, child: Text("Delete Entry")),
+                },
+                child: Text("Delete Entry")),
             const SizedBox(height: 10),
             TextButton(
               style: TextButton.styleFrom(
@@ -103,8 +102,12 @@ class _MyProfileState extends State<MyProfile> {
     );
   }
 
-  Widget _buildScrollView(BuildContext context, final screenWidth,
-      final screenHeight, UserDetail userDetail) {
+  Widget _buildScrollView(
+      BuildContext context,
+      final screenWidth,
+      final screenHeight,
+      UserDetail userDetail,
+      Stream<QuerySnapshot> userDetailStream) {
     bool generateQRCode = true;
 
     if (userDetail.status == 'Cleared' && dateToday != userDetail.latestEntry) {
@@ -122,10 +125,10 @@ class _MyProfileState extends State<MyProfile> {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           // ADMIN OR HEALTH MONITOR CONTROLLER PART
-          if (userDetail.userType == 'Admin') AdminConsole(),
+          if (userDetail.userType == 'Admin')
+            AdminConsole(userDetailStream: userDetailStream),
           if (userDetail.userType == 'Entrance Monitor')
             EntranceMonitorConsole(),
-
           //WELCOME
           Container(
               margin: const EdgeInsets.only(top: 40, bottom: 20),
@@ -273,7 +276,7 @@ class _MyProfileState extends State<MyProfile> {
                         fontSize: 20,
                         fontWeight: FontWeight.bold),
                   ),
-                  SizedBox(width: 20),
+                  SizedBox(width: 10),
                   FloatingActionButton.extended(
                       //Add Entry Button
 
@@ -390,7 +393,7 @@ class _MyProfileState extends State<MyProfile> {
   }
 
   Scaffold displayScaffold(
-      BuildContext context, Stream<QuerySnapshot>? userDetailStream) {
+      BuildContext context, Stream<QuerySnapshot> userDetailStream) {
     final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
     today = new DateTime.now();
@@ -459,8 +462,8 @@ class _MyProfileState extends State<MyProfile> {
                         userDetail); // get current user details in provider to be accessed by other pages
 
                     if (userDetail.uid == uid) {
-                      return (_buildScrollView(
-                          context, screenWidth, screenHeight, userDetail));
+                      return (_buildScrollView(context, screenWidth,
+                          screenHeight, userDetail, userDetailStream));
                       // return Container(child: Text(userDetail.firstName));
                     } else {
                       return Container();

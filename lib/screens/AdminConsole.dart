@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class AdminConsole extends StatelessWidget {
-  const AdminConsole({super.key});
+  Stream<QuerySnapshot> userDetailStream;
+  AdminConsole({super.key, required this.userDetailStream});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +32,8 @@ class AdminConsole extends StatelessWidget {
             children: [
               ElevatedButton(
                   onPressed: () {
-                    Navigator.pushNamed(context, '/view-students');
+                    Navigator.pushNamed(context, '/view-students',
+                        arguments: userDetailStream);
                   },
                   style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(
