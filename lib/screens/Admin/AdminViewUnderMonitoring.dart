@@ -17,8 +17,6 @@ class AdminViewUnderMonitoring extends StatefulWidget {
 }
 
 class _AdminViewUnderMonitoringState extends State<AdminViewUnderMonitoring> {
-  List<String> underMonitoringStudents = ["Danie", "Sean", "Marcie", "Laydon"];
-
   Future<void> _showMovetoQuarantine(
       BuildContext context, UserDetail userDetail) {
     return showDialog<void>(
@@ -103,26 +101,8 @@ class _AdminViewUnderMonitoringState extends State<AdminViewUnderMonitoring> {
   @override
   Widget build(BuildContext context) {
     Stream<QuerySnapshot> userDetailStream =
-        context.watch<UserDetailListProvider>().userDetails;
-    Stream<User?> userStream = context.watch<AuthProvider>().uStream;
-
-    return StreamBuilder(
-        stream: userStream,
-        builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return Center(
-              child: Text("Error encountered! ${snapshot.error}"),
-            );
-          } else if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
-          } else if (!snapshot.hasData) {
-            return const SigninPage();
-          }
-          // if user is logged in, display the scaffold containing the streambuilder for the todos
-          return displayScaffold(context, userDetailStream);
-        });
+        context.watch<UserDetailListProvider>().userDetails4;
+    return displayScaffold(context, userDetailStream);
   }
 
   Scaffold displayScaffold(
@@ -197,64 +177,48 @@ class _AdminViewUnderMonitoringState extends State<AdminViewUnderMonitoring> {
                   child: Text("No Todos Found"),
                 );
               }
-              return Column(
-                children: [
-                  SizedBox(height: 10),
-                  Text(
-                    "Under Monitoring Student Count: ",
-                    style: TextStyle(fontStyle: FontStyle.italic),
-                  ),
-                  SizedBox(height: 10),
-                  Expanded(
-                      child: ListView.builder(
-                    // displays friend names through multiple instances of List Tile
-                    itemCount: snapshot.data?.docs.length,
-                    itemBuilder: (context, index) {
-                      UserDetail userDetail = UserDetail.studentFromJson(
-                          snapshot.data?.docs[index].data()
-                              as Map<String, dynamic>);
-                      return (userDetail.status != "Under Monitoring")
-                          ? Container()
-                          : InkWell(
-                              onTap: () {},
-                              // InkWell widget adds some hover effect to the ListTile
-                              hoverColor: Colors.teal[200],
-                              // Color.fromARGB(15, 233, 30, 98), // hover color set to pink
-                              splashColor: Color(
-                                  0xFFFBC6A4), // sets the splash color (circle splash effect when user taps and holds the ListTile) to pink
-                              child: ListTile(
-                                leading: Icon(Icons.person,
-                                    color: Color(0xFFBE7575)),
-                                title: Text("${userDetail.firstName}"), // name
-                                // subtitle: Text("${friend.nickname}"), // filter subtitle
-                                trailing: Wrap(spacing: 5, children: <Widget>[
-                                  IconButton(
-                                    icon: const Icon(
-                                      Icons.coronavirus_outlined,
-                                    ),
-                                    color: Color(0xFFBE7575),
-                                    onPressed: () {
-                                      _showMovetoQuarantine(
-                                          context, userDetail);
-                                    },
-                                  ),
-                                  IconButton(
-                                    icon: const Icon(
-                                      Icons.remove_circle_outlined,
-                                    ),
-                                    onPressed: () {
-                                      setState(() {
-                                        underMonitoringStudents
-                                            .remove(userDetail.firstName);
-                                      });
-                                    },
-                                  )
-                                ]),
+
+              return ListView.builder(
+                // displays friend names through multiple instances of List Tile
+                itemCount: snapshot.data?.docs.length,
+                itemBuilder: (context, index) {
+                  UserDetail userDetail = UserDetail.studentFromJson(
+                      snapshot.data?.docs[index].data()
+                          as Map<String, dynamic>);
+                  return (userDetail.status != "Under Monitoring")
+                      ? Container()
+                      : InkWell(
+                          onTap: () {},
+                          // InkWell widget adds some hover effect to the ListTile
+                          hoverColor: Colors.teal[200],
+                          // Color.fromARGB(15, 233, 30, 98), // hover color set to pink
+                          splashColor: Color(
+                              0xFFFBC6A4), // sets the splash color (circle splash effect when user taps and holds the ListTile) to pink
+                          child: ListTile(
+                            leading:
+                                Icon(Icons.person, color: Color(0xFFBE7575)),
+                            title: Text("${userDetail.firstName}"), // name
+                            // subtitle: Text("${friend.nickname}"), // filter subtitle
+                            trailing: Wrap(spacing: 5, children: <Widget>[
+                              IconButton(
+                                icon: const Icon(
+                                  Icons.coronavirus_outlined,
+                                ),
+                                color: Color(0xFFBE7575),
+                                onPressed: () {
+                                  _showMovetoQuarantine(context, userDetail);
+                                },
                               ),
-                            );
-                    },
-                  )),
-                ],
+                              IconButton(
+                                icon: const Icon(
+                                  Icons.remove_circle_outlined,
+                                ),
+                                onPressed: () {},
+                              )
+                            ]),
+                          ),
+                        );
+                },
               );
             }));
   }

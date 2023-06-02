@@ -7,6 +7,9 @@ class UserDetailListProvider with ChangeNotifier {
   late FirebaseUserDetailAPI firebaseService;
   late Stream<QuerySnapshot> _userDetailStream;
   late Stream<QuerySnapshot> _userDetailStream2;
+  late Stream<QuerySnapshot> _userDetailStream3;
+  late Stream<QuerySnapshot> _userDetailStream4;
+  late Stream<QuerySnapshot> _userDetailStream5;
 
   String currentId = "";
   String _userType = "";
@@ -20,6 +23,9 @@ class UserDetailListProvider with ChangeNotifier {
   // getter
   Stream<QuerySnapshot> get userDetails => _userDetailStream;
   Stream<QuerySnapshot> get userDetails2 => _userDetailStream2;
+  Stream<QuerySnapshot> get userDetails3 => _userDetailStream3;
+  Stream<QuerySnapshot> get userDetails4 => _userDetailStream4;
+  Stream<QuerySnapshot> get userDetails5 => _userDetailStream5;
 
   UserDetail? get currentUser => _currentUser;
 
@@ -41,6 +47,9 @@ class UserDetailListProvider with ChangeNotifier {
   fetchUserDetails() {
     _userDetailStream = firebaseService.getAllUserDetails();
     _userDetailStream2 = firebaseService.getAllUserDetails();
+    _userDetailStream3 = firebaseService.getAllUserDetails();
+    _userDetailStream4 = firebaseService.getAllUserDetails();
+    _userDetailStream5 = firebaseService.getAllUserDetails();
     notifyListeners();
   }
 
@@ -52,7 +61,6 @@ class UserDetailListProvider with ChangeNotifier {
     String message =
         await firebaseService.addUserDetail(user.studentToJson(user));
     print(message);
-
     notifyListeners();
   }
 
@@ -60,7 +68,6 @@ class UserDetailListProvider with ChangeNotifier {
     String message =
         await firebaseService.addUserDetail(user.adminMonitorToJson(user));
     print(message);
-
     notifyListeners();
   }
 
