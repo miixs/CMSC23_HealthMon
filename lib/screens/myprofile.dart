@@ -3,9 +3,10 @@ import 'package:health_monitoring_app/models/Entry.dart';
 import 'package:health_monitoring_app/models/UserDetail.dart';
 import 'package:health_monitoring_app/providers/EntryListProvider.dart';
 import 'package:health_monitoring_app/providers/UserDetailListProvider.dart';
-import 'package:health_monitoring_app/screens/admin/AdminConsole.dart';
+// import 'package:health_monitoring_app/screens/admin/AdminConsole.dart';
 import 'package:health_monitoring_app/screens/Entrance Monitor/EntranceMonitorConsole.dart';
 import 'package:intl/intl.dart';
+import 'ScreenArguments.dart';
 import 'SigninPage.dart';
 import '../providers/AuthProvider.dart';
 import 'package:provider/provider.dart';
@@ -70,8 +71,12 @@ class _MyProfileState extends State<MyProfile> {
     );
   }
 
-  Widget _buildScrollView(BuildContext context, final screenWidth,
-      final screenHeight, UserDetail userDetail) {
+  Widget _buildScrollView(
+      BuildContext context,
+      final screenWidth,
+      final screenHeight,
+      UserDetail userDetail,
+      Stream<QuerySnapshot> userDetailStream) {
     bool generateQRCode = true;
 
     if (userDetail.status == 'Cleared' && dateToday != userDetail.latestEntry) {
@@ -89,7 +94,102 @@ class _MyProfileState extends State<MyProfile> {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           // ADMIN OR HEALTH MONITOR CONTROLLER PART
-          if (userDetail.userType == 'Admin') AdminConsole(),
+          if (userDetail.userType == 'Admin')
+            Column(
+              children: [
+                Padding(
+                    padding: EdgeInsets.only(top: 40, bottom: 20),
+                    child: Text("AUTHORIZED ADMIN CONSOLE",
+                        style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.teal[900]))),
+                (Container(
+                  height: screenWidth * .7,
+                  width: screenWidth * .7,
+                  margin: EdgeInsets.only(top: 10),
+                  child: GridView.count(
+                    mainAxisSpacing: 10,
+                    crossAxisSpacing: 10,
+                    crossAxisCount: 2,
+                    physics: const NeverScrollableScrollPhysics(),
+                    children: [
+                      ElevatedButton(
+                          onPressed: () {
+                            Navigator.pushNamed(context, '/view-students',
+                                arguments: ScreenArguments(userDetailStream));
+                          },
+                          style: ElevatedButton.styleFrom(
+                              shape: RoundedRectangleBorder(
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(5)))),
+                          child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Icon(Icons.groups_rounded,
+                                    size: screenWidth * 0.20),
+                                Text("View All Students",
+                                    textAlign: TextAlign.center)
+                              ])),
+                      ElevatedButton(
+                          onPressed: () {
+                            Navigator.pushNamed(context, '/view-quarantined');
+                          },
+                          style: ElevatedButton.styleFrom(
+                              shape: RoundedRectangleBorder(
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(5)))),
+                          child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Icon(Icons.local_hospital_rounded,
+                                    size: screenWidth * 0.20),
+                                Text("View Quarantined Students",
+                                    textAlign: TextAlign.center)
+                              ])),
+                      ElevatedButton(
+                          onPressed: () {
+                            Navigator.pushNamed(
+                                context, '/view-under-monitoring');
+                          },
+                          style: ElevatedButton.styleFrom(
+                              shape: RoundedRectangleBorder(
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(5)))),
+                          child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Icon(Icons.medication_outlined,
+                                    size: screenWidth * 0.20),
+                                Text("Under Monitoring Students",
+                                    textAlign: TextAlign.center)
+                              ])),
+                      ElevatedButton(
+                          onPressed: () {
+                            Navigator.pushNamed(context, '/view-requests');
+                          },
+                          style: ElevatedButton.styleFrom(
+                              shape: RoundedRectangleBorder(
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(5)))),
+                          child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Icon(Icons.pending_actions,
+                                    size: screenWidth * 0.20),
+                                Text("Student Requests",
+                                    textAlign: TextAlign.center)
+                              ])),
+                    ],
+                  ),
+                )),
+              ],
+            ),
+
           if (userDetail.userType == 'Entrance Monitor')
             EntranceMonitorConsole(),
 
@@ -357,7 +457,7 @@ class _MyProfileState extends State<MyProfile> {
   }
 
   Scaffold displayScaffold(
-      BuildContext context, Stream<QuerySnapshot>? userDetailStream) {
+      BuildContext context, Stream<QuerySnapshot> userDetailStream) {
     final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
     today = new DateTime.now();
@@ -420,8 +520,8 @@ class _MyProfileState extends State<MyProfile> {
                         userDetail); // get current user details in provider to be accessed by other pages
 
                     if (userDetail.uid == uid) {
-                      return (_buildScrollView(
-                          context, screenWidth, screenHeight, userDetail));
+                      return (_buildScrollView(context, screenWidth,
+                          screenHeight, userDetail, userDetailStream));
                       // return Container(child: Text(userDetail.firstName));
                     } else {
                       return Container();

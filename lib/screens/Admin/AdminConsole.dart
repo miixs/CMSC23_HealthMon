@@ -1,7 +1,9 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:health_monitoring_app/screens/ScreenArguments.dart';
 
 class AdminConsole extends StatelessWidget {
-  const AdminConsole({super.key});
+  AdminConsole({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +31,8 @@ class AdminConsole extends StatelessWidget {
             children: [
               ElevatedButton(
                   onPressed: () {
-                    Navigator.pushNamed(context, '/view-students');
+                    Navigator.pushNamed(context, '/view-students',
+                        arguments: ScreenArguments(userDetailStream));
                   },
                   style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(

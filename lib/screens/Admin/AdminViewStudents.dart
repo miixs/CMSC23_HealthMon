@@ -4,8 +4,12 @@ import '../../models/UserDetail.dart';
 import '../../providers/UserDetailListProvider.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../ScreenArguments.dart';
+
 class AdminViewStudents extends StatefulWidget {
-  const AdminViewStudents({super.key});
+  final ScreenArguments arguments;
+
+  AdminViewStudents({super.key, required this.arguments});
 
   @override
   State<AdminViewStudents> createState() => _ViewStudentsState();
@@ -18,8 +22,8 @@ class _ViewStudentsState extends State<AdminViewStudents> {
     TextEditingController empNoController = TextEditingController();
     TextEditingController positionController = TextEditingController();
     TextEditingController homeUnitController = TextEditingController();
-    Stream<QuerySnapshot> userDetailStream =
-        context.watch<UserDetailListProvider>().userDetails2;
+    final ScreenArguments args =
+        ModalRoute.of(context)!.settings.arguments as ScreenArguments;
 
     //RENDERING OF PAGE
     return Scaffold(
@@ -77,114 +81,102 @@ class _ViewStudentsState extends State<AdminViewStudents> {
       ),
       body: Container(
         padding: const EdgeInsets.only(top: 16),
-        child: StreamBuilder(
-            stream: userDetailStream,
-            builder: (context, snapshot) {
-              if (snapshot.hasError) {
-                return Center(
-                  child: Text("Error encountered! ${snapshot.error}"),
-                );
-              } else if (snapshot.connectionState == ConnectionState.waiting) {
-                return const Center(
-                  child: CircularProgressIndicator(),
-                );
-              } else if (!snapshot.hasData) {
-                return const Center(
-                  child: Text("No Todos Found"),
-                );
-              }
-
-              //just get all users
-              return ListView.builder(
-                // displays friend names through multiple instances of List Tile
-                itemCount: snapshot.data?.docs.length,
-                itemBuilder: (context, index) {
-                  UserDetail userDetail = UserDetail.studentFromJson(
-                      snapshot.data?.docs[index].data()
-                          as Map<String, dynamic>);
-                  return (userDetail.userType != "User")
-                      //if user is not a regular "User" (meaning student) dont render
-                      ? Container()
-                      : InkWell(
-                          // InkWell widget adds some hover effect to the ListTile
-                          onTap: () {
-                            //SHOW DETAILS
-                            showDialog<void>(
-                              context: context,
-                              builder: (BuildContext context) {
-                                return AlertDialog(
-                                  title: Text(
-                                      '${userDetail.firstName} ${userDetail.lastName}'),
-                                  content: Text(
-                                    'Email: ${userDetail.email}\n'
-                                    'Username: ${userDetail.username}\n'
-                                    'College: ${userDetail.college}\n'
-                                    'Course: ${userDetail.course}\n'
-                                    'Student No: ${userDetail.studentNo}\n'
-                                    'Pre-Existing Illness: ${userDetail.preExistingIllness}\n'
-                                    'Latest Entry Date: ${userDetail.latestEntry}\n',
-                                  ),
-                                  actions: [
-                                    //make admin button
-                                    ElevatedButton(
-                                        onPressed: () {
-                                          //set status to "Admin"
-                                          context
-                                              .watch<UserDetailListProvider>()
-                                              .changeUserType(
-                                                  userDetail.uid, "Admin");
-                                          //after, show a dialog containing a form and a submit, back button
-                                          _showAdminForm(
-                                              _formSigninKey,
-                                              userDetail,
-                                              empNoController,
-                                              positionController,
-                                              homeUnitController);
-                                        },
-                                        child: const Text("Make Admin")),
-                                    const SizedBox(height: 10),
-
-                                    //make entrance monitor
-                                    ElevatedButton(
-                                        onPressed: () {
-                                          context
-                                              .watch<UserDetailListProvider>()
-                                              .changeUserType(userDetail.uid,
-                                                  "Entrance Monitor");
-                                          _showAdminForm(
-                                              _formSigninKey,
-                                              userDetail,
-                                              empNoController,
-                                              positionController,
-                                              homeUnitController);
-                                        },
-                                        child: const Text(
-                                            "Make Entrance Monitor")),
-                                    const SizedBox(height: 10),
-                                    TextButton(
-                                      style: TextButton.styleFrom(
-                                        textStyle: Theme.of(context)
-                                            .textTheme
-                                            .labelLarge,
-                                      ),
-                                      child: const Text('Close'),
-                                      onPressed: () {
-                                        Navigator.of(context).pop();
-                                      },
+        child: SizedBox(
+          child: StreamBuilder(
+              stream: args.stream,
+              builder: (context, snapshot) {
+                //just get all users
+                return ListView.builder(
+                  // displays friend names through multiple instances of List Tile
+                  itemCount: snapshot.data?.docs.length,
+                  itemBuilder: (context, index) {
+                    UserDetail userDetail = UserDetail.studentFromJson(
+                        snapshot.data?.docs[index].data()
+                            as Map<String, dynamic>);
+                    return (userDetail.userType != "User")
+                        //if user is not a regular "User" (meaning student) dont render
+                        ? Container()
+                        : InkWell(
+                            // InkWell widget adds some hover effect to the ListTile
+                            onTap: () {
+                              //SHOW DETAILS
+                              showDialog<void>(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  return AlertDialog(
+                                    title: Text(
+                                        '${userDetail.firstName} ${userDetail.lastName}'),
+                                    content: Text(
+                                      'Email: ${userDetail.email}\n'
+                                      'Username: ${userDetail.username}\n'
+                                      'College: ${userDetail.college}\n'
+                                      'Course: ${userDetail.course}\n'
+                                      'Student No: ${userDetail.studentNo}\n'
+                                      'Pre-Existing Illness: ${userDetail.preExistingIllness}\n'
+                                      'Latest Entry Date: ${userDetail.latestEntry}\n',
                                     ),
-                                  ],
-                                );
-                              },
-                            );
-                          },
-                          hoverColor: Colors.teal[200],
-                          // Color.fromARGB(15, 233, 30, 98), // hover color set to pink
-                          splashColor: Colors.teal[
-                              100], // sets the splash color (circle splash effect when user taps and holds the ListTile) to pink
-                          child: _showStudent(context, userDetail));
-                },
-              );
-            }),
+                                    actions: [
+                                      //make admin button
+                                      ElevatedButton(
+                                          onPressed: () {
+                                            //set status to "Admin"
+                                            context
+                                                .watch<UserDetailListProvider>()
+                                                .changeUserType(
+                                                    userDetail.uid, "Admin");
+                                            //after, show a dialog containing a form and a submit, back button
+                                            _showAdminForm(
+                                                _formSigninKey,
+                                                userDetail,
+                                                empNoController,
+                                                positionController,
+                                                homeUnitController);
+                                          },
+                                          child: const Text("Make Admin")),
+                                      const SizedBox(height: 10),
+
+                                      //make entrance monitor
+                                      ElevatedButton(
+                                          onPressed: () {
+                                            context
+                                                .watch<UserDetailListProvider>()
+                                                .changeUserType(userDetail.uid,
+                                                    "Entrance Monitor");
+                                            _showAdminForm(
+                                                _formSigninKey,
+                                                userDetail,
+                                                empNoController,
+                                                positionController,
+                                                homeUnitController);
+                                          },
+                                          child: const Text(
+                                              "Make Entrance Monitor")),
+                                      const SizedBox(height: 10),
+                                      TextButton(
+                                        style: TextButton.styleFrom(
+                                          textStyle: Theme.of(context)
+                                              .textTheme
+                                              .labelLarge,
+                                        ),
+                                        child: const Text('Close'),
+                                        onPressed: () {
+                                          Navigator.of(context).pop();
+                                        },
+                                      ),
+                                    ],
+                                  );
+                                },
+                              );
+                            },
+                            hoverColor: Colors.teal[200],
+                            // Color.fromARGB(15, 233, 30, 98), // hover color set to pink
+                            splashColor: Colors.teal[
+                                100], // sets the splash color (circle splash effect when user taps and holds the ListTile) to pink
+                            child: _showStudent(context, userDetail));
+                  },
+                );
+              }),
+        ),
       ),
     );
   }

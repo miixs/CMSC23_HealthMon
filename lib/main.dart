@@ -97,7 +97,7 @@ class MyApp extends StatelessWidget {
         '/show-qr': (context) => const QrCodePage(),
         '/scan-qr': (context) => QrScanPage(),
         //admin console
-        '/view-students': (context) => AdminViewStudents(),
+        // '/view-students': (context) => AdminViewStudents(),
         '/view-quarantined': (context) => AdminViewQuarantined(),
         '/view-under-monitoring': (context) => AdminViewUnderMonitoring(),
         '/view-requests': (context) => ViewRequests(),
