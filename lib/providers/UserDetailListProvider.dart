@@ -98,6 +98,13 @@ class UserDetailListProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void addAdminUniqueProperties(
+      String id, String empNo, String homeUnit, String position) async {
+    String message = await firebaseService.addAdminUniqueProperties(
+        id, empNo, homeUnit, position);
+    notifyListeners();
+  }
+
   void editLatestEntry(String id, String latestEntry) async {
     String message = await firebaseService.editLatestEntry(id, latestEntry);
     notifyListeners();
