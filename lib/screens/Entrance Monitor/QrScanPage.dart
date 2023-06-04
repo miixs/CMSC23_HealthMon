@@ -34,19 +34,20 @@ class _QrScanPageState extends State<QrScanPage> {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       body: Column(
         children: <Widget>[
           Expanded(flex: 4, child: _buildQrView(context)),
-          Expanded(
-            flex: 1,
+          Expanded(flex: 1, child: _buildResult()),
+          Positioned(
+            bottom: 50,
             child: Container(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   // add to log
                   // if (result != null) addLog(result),
-                  Center(child: Container(child: const Text('Scan a code'))),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -56,7 +57,7 @@ class _QrScanPageState extends State<QrScanPage> {
                           margin: const EdgeInsets.all(8),
                           child: Expanded(
                             child: IconButton(
-                                iconSize: 50,
+                                iconSize: screenWidth * .1,
                                 onPressed: () async {
                                   await controller?.toggleFlash();
                                   setState(() {});
@@ -78,7 +79,7 @@ class _QrScanPageState extends State<QrScanPage> {
                       Expanded(
                         child: Container(
                           child: IconButton(
-                              iconSize: 50,
+                              iconSize: screenWidth * .1,
                               onPressed: () async {
                                 await controller?.flipCamera();
                                 setState(() {});
@@ -106,6 +107,12 @@ class _QrScanPageState extends State<QrScanPage> {
     );
   }
 
+  Widget _buildResult() {
+    return (result != null
+        ? Text("Result: ${result!.code}")
+        : Text("Scan a code"));
+  }
+
   Widget _buildQrView(BuildContext context) {
     return QRView(
       key: qrKey,
@@ -115,7 +122,7 @@ class _QrScanPageState extends State<QrScanPage> {
           borderRadius: 10,
           borderLength: 30,
           borderWidth: 10,
-          cutOutSize: MediaQuery.of(context).size.width * 0.8),
+          cutOutSize: (MediaQuery.of(context).size.width * 0.7)),
       onPermissionSet: (ctrl, p) => _onPermissionSet(context, ctrl, p),
     );
   }
