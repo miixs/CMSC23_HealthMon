@@ -93,8 +93,7 @@ class _MyProfileState extends State<MyProfile> {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           // ADMIN OR HEALTH MONITOR CONTROLLER PART
-          if (userDetail.userType == 'Admin')
-            AdminConsole(userDetailStream: userDetailStream),
+          if (userDetail.userType == 'Admin') AdminConsole(),
           if (userDetail.userType == 'Entrance Monitor')
             EntranceMonitorConsole(),
           //WELCOME
@@ -423,8 +422,8 @@ class _MyProfileState extends State<MyProfile> {
                     if (userDetail.uid == uid) {
                       context.read<UserDetailListProvider>().setCurrentUser(
                           userDetail); // get current user details in provider to be accessed by other pages
-                      return (_buildScrollView(
-                          context, screenWidth, screenHeight, userDetail));
+                      return (_buildScrollView(context, screenWidth,
+                          screenHeight, userDetail, userDetailStream));
                       // return Container(child: Text(userDetail.firstName));
                     } else {
                       return Container();
