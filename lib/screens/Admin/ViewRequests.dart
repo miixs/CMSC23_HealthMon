@@ -16,20 +16,9 @@ class ViewRequests extends StatefulWidget {
 }
 
 class _ViewRequestsState extends State<ViewRequests> {
-  List<String> requests = [
-    "Danie Araez",
-    "Sean Pogi 3000",
-    "Marcie Luneza",
-    "Laydon Dela Cruz",
-    "Ski Concepcion",
-    "LeBron James",
-    "President Obama"
-  ];
 
   var today = new DateTime.now();
   var dateToday;
-
-  List<bool> isDeleteRequest = [true, false, true, true, false, false, true];
 
   Future<void> _confirmDelete(BuildContext context, Request request) {
     return showDialog<void>(
@@ -44,7 +33,9 @@ class _ViewRequestsState extends State<ViewRequests> {
               'Please be noted that your choice is irrevokable.\n'),
           actions: <Widget>[
             ElevatedButton(
-                onPressed: () => {}, child: Text("Allow delete entry")),
+                onPressed: () => {
+                  context.read<RequestProvider>().deleteRequest(request.id!)
+                }, child: Text("Allow delete entry")),
             const SizedBox(height: 10),
             TextButton(
               style: TextButton.styleFrom(
@@ -69,7 +60,8 @@ class _ViewRequestsState extends State<ViewRequests> {
           title: Text('Allow ${request.requester_name} to edit his/her entry?'),
           content: Text('By confirming his/her request,\n'
               'you are allowing ${request.requester_name} to edit his/her entry. \n\n'
-              'Please be noted that your choice is irrevokable.\n'),
+              'Please be noted that your choice is irrevokable.'
+          ),
           actions: <Widget>[
             TextButton(
                 onPressed: () {
@@ -141,6 +133,50 @@ class _ViewRequestsState extends State<ViewRequests> {
                     },
                 child: Text("Reject request")),
             const SizedBox(height: 10),
+            TextButton(
+              style: TextButton.styleFrom(
+                textStyle: Theme.of(context).textTheme.labelLarge,
+              ),
+              child: const Text('Close'),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Future<void> _viewDetails(BuildContext context, Request request) {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text("Details of ${request.requester_name}'s \nedit request"),
+          content: Row(children: [
+            Expanded( child: Text(
+              'Fever: ${request.entry![0]} \n'
+              'Feverish: ${request.entry![1]} \n'
+              'Muscle Joint Pain: ${request.entry![2]} \n'
+              'Cough: ${request.entry![3]} \n'
+              'Cold: ${request.entry![4]} \n'
+              'Sore Throat: ${request.entry![5]}',
+              style: TextStyle(height: 2.0),
+            )),
+            Expanded( child: Text(
+              'Difficulty Breathing: ${request.entry![6]} \n'
+              'Diarrhea: ${request.entry![7]} \n'
+              'Loss Taste: ${request.entry![8]} \n'
+              'Loss Smell: ${request.entry![9]} \n'
+              'Had Symptoms: ${request.entry![10]} \n'
+              'Had Contacts: ${request.entry![11]}',
+              style: TextStyle(height: 2.0),
+            )),
+
+          ]),
+          
+          actions: <Widget>[
             TextButton(
               style: TextButton.styleFrom(
                 textStyle: Theme.of(context).textTheme.labelLarge,
@@ -234,14 +270,19 @@ class _ViewRequestsState extends State<ViewRequests> {
                             padding: EdgeInsets.symmetric(horizontal: 20),
                             child: ListTile(
                               tileColor: Colors.teal[50],
+                              onTap: () {
+                                _viewDetails(context, request);
+                              },
                               shape: RoundedRectangleBorder(
                                 side: BorderSide(width: 1, color: Colors.teal),
                                 borderRadius: BorderRadius.circular(10),
                               ),
+                            
                               leading:
                                   Icon(Icons.edit_note, color: Colors.teal),
                               title: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
+  
                                   children: [
                                     Text("${request.requester_name}"),
                                     Text("Edit Request",
@@ -282,8 +323,16 @@ class _ViewRequestsState extends State<ViewRequests> {
           decoration: BoxDecoration(
             color: Colors.teal.shade50,
           ),
-          child: Text('\n\n\n\nHealthMon Admin'),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+            Row(children: [
+              Icon(Icons.local_hospital_rounded, color: Color(0xFF004D40), size: 30),
+              Text(' HealthMon Admin', style: (TextStyle(fontSize: 25, fontWeight: FontWeight.bold))),
+            ]),
+            Text('Group 2\'s Health Monitoring', style: (TextStyle(fontSize: 15))),
+            Text('System Application', style: (TextStyle(fontSize: 15))),
+          ])
         ),
+        /*
         ListTile(
           title: const Text('View All Students'),
           onTap: () {
@@ -309,6 +358,7 @@ class _ViewRequestsState extends State<ViewRequests> {
                 context, '/view-under-monitoring'); //go to searchlogs
           },
         ),
+        */
         ListTile(
           title: const Text('Back'),
           onTap: () {

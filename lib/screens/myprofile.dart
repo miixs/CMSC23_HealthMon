@@ -391,14 +391,15 @@ class _MyProfileState extends State<MyProfile> {
               decoration: BoxDecoration(
                 color: Colors.teal.shade50,
               ),
-              child: Column(children: [
-                Text('\nHealthMon',
-                    style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF004D40))),
-                Text('\nCMSC 23 Group 2\nAraez Concepcion \nDela Cruz Luñeza'),
-              ])),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+                Row(children: [
+                  Icon(Icons.local_hospital_rounded, color: Color(0xFF004D40), size: 30),
+                  Text(' HealthMon', style: (TextStyle(fontSize: 25, fontWeight: FontWeight.bold))),
+                ]),
+                Text('Group 2\'s Health Monitoring', style: (TextStyle(fontSize: 15))),
+                Text('System Application', style: (TextStyle(fontSize: 15))),
+              ])
+          ),
           ListTile(
             title: const Text('Logout'),
             onTap: () {

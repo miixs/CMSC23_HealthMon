@@ -107,7 +107,7 @@ class _SigninPageState extends State<SigninPage> {
 
     final signinButton = Padding(
       key: const Key('signinButton'),
-      padding: const EdgeInsets.only(top: 30.0),
+      padding: const EdgeInsets.only(top: 20.0),
       child: ElevatedButton(
         onPressed: () async {
           if (_formSigninKey.currentState!.validate()) {
@@ -167,27 +167,21 @@ class _SigninPageState extends State<SigninPage> {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: Row(children: const [
-          Icon(Icons.local_hospital_rounded, color: Color(0xFF004D40)),
-          SizedBox(width: 14),
-          Text("HealthMon",
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF004D40),
-              ))
-        ]),
-        backgroundColor: Colors.teal[100],
-      ),
       body: Center(
         child: ListView(
           shrinkWrap: true,
           padding: const EdgeInsets.only(left: 40.0, right: 40.0),
           children: <Widget>[
+            const Icon(Icons.local_hospital_rounded, color: Color(0xFF004D40), size: 80),
             const Text(
-              "Sign In",
+              "HEALTHMON APP",
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+            ),
+            const Text(
+              "Group 2's Health Monitoring System Application \n\n\n",
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
             ),
             showSigninForm(context)
           ],

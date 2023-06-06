@@ -635,8 +635,16 @@ class _ViewStudentsState extends State<AdminViewStudents> {
             decoration: BoxDecoration(
               color: Colors.teal.shade50,
             ),
-            child: Text('HealthMon'),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+              Row(children: [
+                Icon(Icons.local_hospital_rounded, color: Color(0xFF004D40), size: 30),
+                Text(' HealthMon Admin', style: (TextStyle(fontSize: 25, fontWeight: FontWeight.bold))),
+              ]),
+              Text('Group 2\'s Health Monitoring', style: (TextStyle(fontSize: 15))),
+              Text('System Application', style: (TextStyle(fontSize: 15))),
+            ])
           ),
+          /*
           ListTile(
             title: const Text('View Quarantined Users'),
             onTap: () {
@@ -661,6 +669,7 @@ class _ViewStudentsState extends State<AdminViewStudents> {
               Navigator.pushNamed(context, '/view-requests'); //go to searchlogs
             },
           ),
+          */
           ListTile(
             title: const Text('Back'),
             onTap: () {

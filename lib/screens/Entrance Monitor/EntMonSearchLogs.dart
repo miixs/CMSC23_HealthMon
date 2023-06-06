@@ -44,8 +44,16 @@ class _EntMonSearchLogsState extends State<EntMonSearchLogs> {
             decoration: BoxDecoration(
               color: Colors.teal.shade50,
             ),
-            child: Text('Sample Drawer Header'),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+              Row(children: [
+                Icon(Icons.local_hospital_rounded, color: Color(0xFF004D40), size: 30),
+                Text(' HealthMon Monitor', style: (TextStyle(fontSize: 25, fontWeight: FontWeight.bold))),
+              ]),
+              Text('Group 2\'s Health Monitoring', style: (TextStyle(fontSize: 15))),
+              Text('System Application', style: (TextStyle(fontSize: 15))),
+            ])
           ),
+          /*
           ListTile(
             title: const Text('Show QR'),
             onTap: () {
@@ -70,6 +78,7 @@ class _EntMonSearchLogsState extends State<EntMonSearchLogs> {
               Navigator.pushNamed(context, '/view-logs'); //go to searchlogs
             },
           ),
+          */
           ListTile(
             title: const Text('Back'),
             onTap: () {
