@@ -13,19 +13,14 @@ class QrCodePage extends StatefulWidget {
 }
 
 class _QrCodePageState extends State<QrCodePage> {
-  // Map data = {
-  //   "firstName": "Marcel Luiz",
-  //   "lastName": "Luneza",
-  //   "id": "2U2n8QuGQpFz7pE2NzWp",
-  //   "date": "December 01, 2002",
-  //   "studentNo": "2021-00000"
-  // };
-
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
     UserDetail? user = context.read<UserDetailListProvider>().currentUser;
+    String name = "${user?.firstName}  ${user?.lastName}";
+    String studentNo = "${user?.studentNo}";
+    String status = "${user?.status}";
 
     return Scaffold(
       appBar: AppBar(
@@ -47,17 +42,15 @@ class _QrCodePageState extends State<QrCodePage> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SizedBox(height: screenHeight * .1),
-
             Center(
               child: QrImage(
-                data: context.read<AuthProvider>().uid,
+                data: "$name\n$studentNo\n$status",
                 backgroundColor: Color.fromRGBO(128, 203, 196, 1),
                 // ignore: deprecated_member_use
                 foregroundColor: Color.fromRGBO(0, 77, 64, 1),
                 size: screenWidth * .5,
               ),
             ),
-
             Container(
               margin: const EdgeInsets.only(top: 20),
               padding: const EdgeInsets.all(5.0),
@@ -73,10 +66,6 @@ class _QrCodePageState extends State<QrCodePage> {
               child: Center(child: Text("Entry Date: ${user?.latestEntry}")),
             ),
             SizedBox(height: 20),
-            // Padding(
-            //   padding: const EdgeInsets.all(20.0),
-            //   child: Center(child: Text("INSERT MORE EME")),
-            // ),
             ElevatedButton(
                 onPressed: () {
                   Navigator.pop(context);

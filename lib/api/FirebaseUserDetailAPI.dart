@@ -1,10 +1,29 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:health_monitoring_app/models/UserDetail.dart';
 
 class FirebaseUserDetailAPI {
   static final FirebaseFirestore db = FirebaseFirestore.instance;
 
-  // Query filteredQuery =
-  //     db.collection('userDetails').where('studentNo', isEqualTo: studentNumber);
+  Future<DocumentSnapshot> getUserDocument(String uid) async {
+    try {
+      QuerySnapshot snapshot =
+          await db.collection("userDetails").where('uid', isEqualTo: uid).get();
+
+      if (snapshot.docs.isNotEmpty) {
+        // Return the first document matching the query
+        return snapshot.docs.first;
+      } else {
+        // Document does not exist
+        print('Document does not exist');
+        throw Exception('Document does not exist');
+      }
+    } catch (e) {
+      // Error retrieving document
+      print('Error retrieving document: $e');
+      throw Exception('Error retrieving document');
+    }
+  }
+
   Stream<QuerySnapshot> getQuarantinedUsers() {
     Stream<QuerySnapshot> filteredStream = db
         .collection('userDetails')

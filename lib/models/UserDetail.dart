@@ -204,4 +204,40 @@ class UserDetail {
       'location': adminMonitor.location,
     };
   }
+
+  // user to JSON
+  Map<String, dynamic> userToJson(UserDetail user) {
+    Map<String, dynamic> json = {
+      'firstName': user.firstName,
+      'lastName': user.lastName,
+      'email': user.email,
+      'status': user.status,
+      'userType': user.userType,
+      'uid': user.uid,
+      'preExistingIllness': user.preExistingIllness,
+      'allergy': user.allergy,
+      'latestEntry': user.latestEntry,
+    };
+
+    if (user.userType == "User") {
+      json.addAll({
+        'username': user.username,
+        'college': user.college,
+        'course': user.course,
+        'studentNo': user.studentNo,
+      });
+    } else if (user == "Entrance Monitor" || user == "Admin") {
+      json.addAll({
+        'empNo': user.empNo,
+        'position': user.position,
+        'homeUnit': user.homeUnit,
+      });
+    }
+
+    if (user.location != null) {
+      json['location'] = user.location;
+    }
+
+    return json;
+  }
 }

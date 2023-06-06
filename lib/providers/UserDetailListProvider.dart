@@ -164,4 +164,10 @@ class UserDetailListProvider with ChangeNotifier {
     notifyListeners();
     return status;
   }
+
+  Future<DocumentSnapshot> getUserDocument(String uid) async {
+    DocumentSnapshot snapshot = await firebaseService.getUserDocument(uid);
+    notifyListeners();
+    return snapshot;
+  }
 }

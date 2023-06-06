@@ -81,9 +81,10 @@ class _MyProfileState extends State<MyProfile> {
       final screenHeight, UserDetail userDetail) {
     bool generateQRCode = true;
 
-    if (userDetail.status == 'Cleared' && dateToday != userDetail.latestEntry) {
-      context.read<UserDetailListProvider>().editStatus(uid, 'No Health Entry');
-    } // set status of user to no health entry if user status is cleared but has not submitted any entries for the day yet
+    // if (dateToday != userDetail.latestEntry) {
+    //   print("Date today not equal to latest entry date");
+    //   context.read<UserDetailListProvider>().editStatus(uid, 'No Health Entry');
+    // } // set status of user to no health entry if user status is cleared but has not submitted any entries for the day yet
 
     if (userDetail.status != 'Cleared' || dateToday != userDetail.latestEntry) {
       generateQRCode = false;
