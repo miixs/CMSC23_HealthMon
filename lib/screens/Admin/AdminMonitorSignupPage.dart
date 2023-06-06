@@ -176,18 +176,37 @@ class _AdminMonitorSignupPageState extends State<AdminMonitorSignupPage> {
             if (message == 'email-already-in-use') {
               showErrorDialog("Email Already In Use");
             } else {
-              UserDetail userDetail = UserDetail(
-                  email: emailController.text,
-                  firstName: fnameController.text,
-                  lastName: lnameController.text,
-                  empNo: int.parse(empNoController.text),
-                  position: positionController.text,
-                  homeUnit: homeUnitController.text,
-                  status: 'No Health Entry',
-                  userType: context.read<UserDetailListProvider>().userType,
-                  uid: message,
-                  latestEntry: "");
-              addAdminMonitorDetail(userDetail);
+              var user_type = context.read<UserDetailListProvider>().userType;
+              if (user_type == 'Entrance Monitor') {
+                // additional default location if entrance monitor
+                UserDetail userDetail = UserDetail(
+                    email: emailController.text,
+                    firstName: fnameController.text,
+                    lastName: lnameController.text,
+                    empNo: int.parse(empNoController.text),
+                    position: positionController.text,
+                    homeUnit: homeUnitController.text,
+                    status: 'No Health Entry',
+                    userType: user_type,
+                    uid: message,
+                    latestEntry: "",
+                    location: 'PhySci Entrance');
+                addAdminMonitorDetail(
+                    userDetail); // default location is PhySci Entrance
+              } else {
+                UserDetail userDetail = UserDetail(
+                    email: emailController.text,
+                    firstName: fnameController.text,
+                    lastName: lnameController.text,
+                    empNo: int.parse(empNoController.text),
+                    position: positionController.text,
+                    homeUnit: homeUnitController.text,
+                    status: 'No Health Entry',
+                    userType: user_type,
+                    uid: message,
+                    latestEntry: "");
+                addAdminMonitorDetail(userDetail);
+              }
               if (context.mounted) Navigator.pop(context);
             }
 
