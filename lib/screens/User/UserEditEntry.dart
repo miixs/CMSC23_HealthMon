@@ -1,15 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:health_monitoring_app/providers/AuthProvider.dart';
-import 'package:health_monitoring_app/screens/MyProfile.dart';
 import 'package:provider/provider.dart';
 import '../../models/Entry.dart';
 import '../../providers/EntryListProvider.dart';
-import '../../screens/myprofile.dart';
 import 'package:intl/intl.dart';
 import '../../models/Request.dart';
-import '../../api/FirebaseRequestAPI.dart';
 import '../../providers/RequestProvider.dart';
-import '../../providers/EntryListProvider.dart';
 import '../../providers/UserDetailListProvider.dart';
 import '../../models/UserDetail.dart';
 

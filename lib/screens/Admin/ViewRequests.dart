@@ -8,7 +8,6 @@ import 'package:health_monitoring_app/models/Entry.dart';
 import 'package:intl/intl.dart';
 import 'package:health_monitoring_app/providers/UserDetailListProvider.dart';
 
-import '../../providers/AuthProvider.dart';
 
 class ViewRequests extends StatefulWidget {
   const ViewRequests({super.key});

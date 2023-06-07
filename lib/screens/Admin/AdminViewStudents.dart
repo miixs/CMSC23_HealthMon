@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 import '../../models/UserDetail.dart';
 import '../../providers/UserDetailListProvider.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import '../../providers/AuthProvider.dart';
 
 class AdminViewStudents extends StatefulWidget {
   const AdminViewStudents({super.key});

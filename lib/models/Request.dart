@@ -2,7 +2,6 @@
 // dynamic fields
 
 import 'dart:convert';
-import 'Entry.dart';
 
 class Request {
   List<dynamic>? entry;

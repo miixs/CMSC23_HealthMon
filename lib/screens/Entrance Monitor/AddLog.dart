@@ -4,7 +4,6 @@ import 'package:health_monitoring_app/models/UserDetail.dart';
 import 'package:health_monitoring_app/providers/LogProvider.dart';
 import 'package:health_monitoring_app/providers/UserDetailListProvider.dart';
 import 'package:provider/provider.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:intl/intl.dart';
 
 class AddLog extends StatelessWidget {

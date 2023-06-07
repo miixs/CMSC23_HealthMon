@@ -2,7 +2,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import '../api/FirebaseRequestAPI.dart';
 import '../models/Request.dart';
-import '../providers/RequestProvider.dart';
 
 class RequestProvider with ChangeNotifier {
   late FirebaseRequestAPI firebaseService;

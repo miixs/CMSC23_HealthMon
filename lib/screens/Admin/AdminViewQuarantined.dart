@@ -1,11 +1,8 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../models/UserDetail.dart';
-import '../../providers/AuthProvider.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../providers/UserDetailListProvider.dart';
-import '../User/UserDetailsPage.dart';
 
 class AdminViewQuarantined extends StatefulWidget {
   const AdminViewQuarantined({super.key});
